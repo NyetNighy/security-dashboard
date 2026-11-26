@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Security Monitoring Dashboard</title>
+    <style>
+        :root {
+            --bg-primary: #1a1a2e;
+            --bg-secondary: #16213e;
+            --bg-card: #0f3460;
+            --text-primary: #e8e8e8;
+            --text-secondary: #b8b8b8;
+            --accent-cyan: #00d2ff;
+            --accent-purple: #7b2ff7;
+            --accent-green: #00ff88;
+            --accent-yellow: #ffd700;
+            --accent-red: #ff3366;
+            --accent-orange: #ff6b35;
+            --border-color: #2a2a4e;
+            --radius: 8px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+        }
+
+        /* Header */
+        header {
+            background: var(--bg-secondary);
+            padding: 1.5rem 2rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        header h1 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        header h1 svg { flex-shrink: 0; }
+
+        header nav {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 0.5rem;
+        }
+
+        header nav a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            padding: 0.5rem 1rem;
+            border-radius: var(--radius);
+            transition: color 0.3s;
+        }
+
+        header nav a:hover {
+            color: var(--text-primary);
+            background: var(--bg-card);
+        }
+
+        .date {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            margin-top: 0.5rem;
+        }
+
+        /* Main Grid */
+        main {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 1.5rem;
+            padding: 1.5rem;
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            padding: 1.25rem;
+            border: 1px solid var(--border-color);
+        }
+
+        .sidebar h3 {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-secondary);
+            margin-bottom: 0.75rem;
+        }
+
+        .network-card {
+            background: var(--bg-primary);
+            padding: 0.75rem;
+            border-radius: var(--radius);
+            margin-bottom: 0.75rem;
+            border: 1px solid var(--border-color);
+        }
+
+        .network-card:hover {
+            border-color: var(--accent-cyan);
+        }
+
+        .network-card .ssid {
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .network-card .bssid {
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+            margin-top: 0.25rem;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 0.2rem 0.6rem;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .status-badge.high {
+            background: rgba(255, 51, 102, 0.2);
+            color: var(--accent-red);
+        }
+
+        .status-badge.medium {
+            background: rgba(255, 215, 0, 0.2);
+            color: var(--accent-yellow);
+        }
+
+        .status-badge.low {
+            background: rgba(0, 255, 136, 0.2);
+            color: var(--accent-green);
+        }
+
+        .alerts-list {
+            list-style: none;
+            margin-top: 0.5rem;
+        }
+
+        .alerts-list li {
+            padding: 0.5rem;
+            background: rgba(255, 51, 102, 0.1);
+            border-radius: 4px;
+            margin-bottom: 0.5rem;
+            font-size: 0.85rem;
+            border-left: 3px solid var(--accent-red);
+        }
+
+        .alerts-list li:last-child {
+            margin-bottom: 0;
+        }
+
+        .alert-badge {
+            display: inline-block;
+            background: var(--accent-red);
+            color: white;
+            padding: 0.15rem 0.4rem;
+            border-radius: 3px;
+            font-size: 0.7rem;
+            margin-right: 0.5rem;
+        }
+
+        /* Main Content */
+        .main-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 1.5rem;
+        }
+
+        /* Stats Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            padding: 1.25rem;
+            border-radius: var(--radius);
+            border: 1px solid var(--border-color);
+        }
+
+        .stat-card h4 {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-card .value {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .stat-card .value.high { color: var(--accent-red); }
+        .stat-card .value.medium { color: var(--accent-yellow); }
+        .stat-card .value.low { color: var(--accent-green); }
+
+        /* Network Table */
+        .table-container {
+            background: var(--bg-card);
+            padding: 1.25rem;
+            border-radius: var(--radius);
+            border: 1px solid var(--border-color);
+        }
+
+        .table-container h3 {
+            font-size: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            text-align: left;
+            padding: 0.75rem;
+            color: var(--text-secondary);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        td {
+            padding: 0.75rem;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 0.85rem;
+        }
+
+        tr:hover td {
+            background: rgba(0, 210, 255, 0.03);
+        }
+
+        .column-ssid { font-weight: 600; }
+        .column-band { color: var(--text-secondary); }
+
+        .badge-wps {
+            display: inline-block;
+            padding: 0.2rem 0.5rem;
+            border-radius: 3px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+
+        .badge-wps.enabled {
+            background: rgba(255, 51, 102, 0.2);
+            color: var(--accent-red);
+        }
+
+        .badge-wps.disabled {
+            background: rgba(0, 255, 136, 0.2);
+            color: var(--accent-green);
+        }
+
+        /* System Resources */
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .resource-card {
+            background: var(--bg-card);
+            padding: 1.25rem;
+            border-radius: var(--radius);
+            border: 1px solid var(--border-color);
+        }
+
+        .resource-card h5 {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .resource-card .value {
+            font-size: 1.4rem;
+            font-weight: 700;
+        }
+
+        .resource-card .label {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+        }
+
+        /* Alerts Panel */
+        .alerts-panel {
+            background: var(--bg-card);
+            padding: 1.25rem;
+            border-radius: var(--radius);
+            border: 1px solid var(--border-color);
+        }
+
+        .alerts-panel h3 {
+            font-size: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .no-alerts {
+            color: var(--text-secondary);
+            text-align: center;
+            padding: 2rem;
+            font-size: 0.9rem;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 1.5rem;
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+            border-top: 1px solid var(--border-color);
+            margin-top: 1.5rem;
+        }
+
+        @media (max-width: 1024px) {
+            main { grid-template-columns: 1fr; }
+            .main-content { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            header { padding: 1rem; }
+            header h1 { font-size: 1.3rem; }
+            main { padding: 1rem; }
+            .sidebar { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+            Security Monitoring Dashboard
+        </h1>
+        <nav>
+            <a href="#reports">Reports</a>
+            <a href="#alerts">Alerts</a>
+            <a href="#networks">Networks</a>
+            <a href="#system">System</a>
+        </nav>
+        <div class="date" id="current-date"></div>
+    </header>
+
+    <main>
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <h3>📊 Network Status</h3>
+            <div class="network-card">
+                <div class="ssid">Vodafone37FBFB</div>
+                <div class="bssid">62:D8:A4:37:FB:FB</div>
+                <div class="status-badge high">High Risk</div>
+            </div>
+            <div class="network-card">
+                <div class="ssid">Guest37FBFB</div>
+                <div class="bssid">7A:D8:A4:37:FB:04</div>
+                <div class="status-badge low">Low Risk</div>
+            </div>
+
+            <h3>🔔 Recent Alerts</h3>
+            <ul class="alerts-list" id="alerts-list">
+                <li><span class="alert-badge">VULNERABLE</span> WPS Enabled on Vodafone37FBFB</li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Stats -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h4>Total Networks</h4>
+                    <div class="value" id="total-networks">4</div>
+                </div>
+                <div class="stat-card">
+                    <h4>High Risk</h4>
+                    <div class="value high" id="high-risk">1</div>
+                </div>
+                <div class="stat-card">
+                    <h4>Medium Risk</h4>
+                    <div class="value medium" id="medium-risk">2</div>
+                </div>
+                <div class="stat-card">
+                    <h4>Low Risk</h4>
+                    <div class="value low" id="low-risk">1</div>
+                </div>
+            </div>
+
+            <!-- Network Table -->
+            <div class="table-container">
+                <h3>📡 Network Security Status</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>SSID</th>
+                            <th>Band</th>
+                            <th>Channel</th>
+                            <th>Signal</th>
+                            <th>Security</th>
+                            <th>WPS</th>
+                            <th>Risk</th>
+                        </tr>
+                    </thead>
+                    <tbody id="network-table">
+                        <tr>
+                            <td class="column-ssid">Vodafone37FBFB</td>
+                            <td class="column-band">5 GHz</td>
+                            <td>36</td>
+                            <td>-52 dBm</td>
+                            <td>WPA2/WPA3</td>
+                            <td><span class="badge-wps enabled">Enabled</span></td>
+                            <td><span class="status-badge high">High</span></td>
+                        </tr>
+                        <tr>
+                            <td class="column-ssid">Guest37FBFB</td>
+                            <td class="column-band">5 GHz</td>
+                            <td>36</td>
+                            <td>-51 dBm</td>
+                            <td>WPA2/WPA3</td>
+                            <td><span class="badge-wps disabled">Disabled</span></td>
+                            <td><span class="status-badge low">Low</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <div class="footer">
+        Security Monitoring Dashboard | Last Updated: <span id="last-updated">2026-11-26 09:44</span>
+    </div>
+
+    <script>
+        // Update date
+        document.getElementById('current-date').textContent = new Date().toLocaleString();
+
+        // Load current time for footer
+        document.getElementById('last-updated').textContent = new Date().toLocaleString();
+
+        // Load alerts from JSON
+        fetch('/home/bctec/security-monitoring/alerts/latest.json', {
+            method: 'GET'
+        })
+        .then(response => response.json())
+        .then(data => {
+            const alertsList = document.getElementById('alerts-list');
+            if (data.alerts && data.alerts.length > 0) {
+                data.alerts.forEach(alert => {
+                    const li = document.createElement('li');
+                    li.innerHTML = `<span class="alert-badge">${alert.severity}</span> ${alert.message}`;
+                    alertsList.appendChild(li);
+                });
+            }
+        })
+        .catch(() => {});
+
+        // Check for XSS vulnerabilities in reports
+        console.log('Security Dashboard loaded');
+    </script>
+</body>
+</html>

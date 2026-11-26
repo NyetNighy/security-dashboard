@@ -1,0 +1,197 @@
+# Security Monitoring Dashboard Configuration
+# =============================================================
+
+# Dashboard Settings
+dashboard:
+  host: "0.0.0.0"
+  port: 8080
+  title: "Security Monitoring Dashboard"
+  description: "Consolidated security monitoring dashboard for WiFi networks and vulnerability management"
+
+  # Auto-refresh interval (seconds)
+  refresh_interval: 60
+
+  # Theme
+  theme:
+    light: false
+    custom_colors:
+      primary: "#00d2ff"
+      secondary: "#7b2ff7"
+      success: "#00ff88"
+      warning: "#ffd700"
+      danger: "#ff3366"
+
+# Monitoring Configuration
+monitoring:
+  enabled: true
+  script: "/home/bctec/security-monitoring/scripts/security_monitor.py"
+  interval_seconds: 1800  # 30 minutes
+
+  # Directories to monitor
+  directories:
+    logs: "/home/bctec/security-monitoring/logs"
+    alerts: "/home/bctec/security-monitoring/alerts"
+    reports: "/home/bctec/security-monitoring/reports"
+
+# Security Policies
+security:
+  # Minimum encryption standard
+  minimum_encryption: "WPA3"
+  preferred_encryption: "WPA2/WPA3"
+
+  # WPS Policy
+  wps:
+    must_disable: true
+    alert_on_enabled: true
+
+  # Open Network Policy
+  open_networks:
+    alert_on_open: true
+    max_allowed: 0
+
+# Alert Configuration
+alerts:
+  email:
+    enabled: false
+    smtp_server: "smtp.gmail.com"
+    smtp_port: 587
+    username: ""
+    password: ""
+
+  webhook:
+    enabled: false
+    url: ""
+    secret: ""
+
+  slack:
+    enabled: false
+    webhook_url: ""
+
+# Repository Tracking
+repositories:
+  - owner: "aquasecurity"
+    name: "trivy"
+    description: "Find vulnerabilities, misconfigurations, secrets in containers, Kubernetes, code, clouds and more"
+    stars: 18000
+    url: "https://github.com/aquasecurity/trivy"
+
+  - owner: "infobyte"
+    name: "faraday"
+    description: "Open-source and AI-powered cybersecurity tools for offensive security, vulnerability management, and autonomous pentesting"
+    stars: 6900
+    url: "https://github.com/infobyte/faraday"
+
+  - owner: "OWASP"
+    name: "nettacker"
+    description: "Automated Penetration Testing Framework - Open-Source Vulnerability Scanner - Vulnerability Management"
+    stars: 5800
+    url: "https://github.com/OWASP/nettacker"
+
+  - owner: "Hack-with-Github"
+    name: "Awesome-Hacking"
+    description: "A collection of various awesome lists for hackers, pentesters and security researchers"
+    stars: 127000
+    url: "https://github.com/Hack-with-Github/Awesome-Hacking"
+
+  - owner: "swisskyrepo"
+    name: "PayloadsAllTheThings"
+    description: "A list of useful payloads and bypass for Web Application Security and Pentest/CTF"
+    stars: 82900
+    url: "https://github.com/swisskyrepo/PayloadsAllTheThings"
+
+  - owner: "The-Art-of-Hacking"
+    name: "h4cker"
+    description: "Thousands of resources related to ethical hacking, bug bounties, digital forensics and incident response (DFIR), AI security, vulnerability research"
+    stars: 30400
+    url: "https://github.com/The-Art-of-Hacking/h4cker"
+
+  - owner: "sherlock-project"
+    name: "sherlock"
+    description: "Find username across social networks"
+    stars: 117000
+    url: "https://github.com/sherlock-project/sherlock"
+
+  - owner: "1N3"
+    name: "Sn1per"
+    description: "Automated penetration testing & attack surface management platform"
+    stars: 11600
+    url: "https://github.com/1N3/Sn1per"
+
+  - owner: "nomi-sec"
+    name: "PoC-in-GitHub"
+    description: "📡 PoC auto collect from GitHub"
+    stars: 8000
+    url: "https://github.com/nomi-sec/PoC-in-GitHub"
+
+  - owner: "decalage2"
+    name: "awesome-security-hardening"
+    description: "A collection of awesome security hardening guides, tools and other resources"
+    stars: 6600
+    url: "https://github.com/decalage2/awesome-security-hardening"
+
+  - owner: "blackarch"
+    name: "blackarch"
+    description: "An ArchLinux based distribution for penetration testers and security researchers"
+    stars: 3600
+    url: "https://github.com/blackarch/blackarch"
+
+# Vulnerability Scanning Configuration
+vulnerability_scan:
+  enabled: true
+  tools:
+    - name: "nmap"
+      description: "Network discovery and security auditing"
+      enabled: true
+      scripts:
+        - "default"
+        - "vuln"
+        - "vulscan"
+        - "auth"
+
+    - name: "nuclei"
+      description: "Template based vulnerability scanner"
+      enabled: true
+
+    - name: "nikto"
+      description: "Web server scanner"
+      enabled: false
+
+# Reporting Configuration
+reporting:
+  output_format: "json"
+  email_notifications: false
+  dashboard_enabled: true
+  dashboard_path: "/home/bctec/security-dashboard"
+
+  # Report retention
+  retention_days: 30
+
+# Logging Configuration
+logging:
+  level: "INFO"
+  file: "/home/bctec/security-monitoring/logs/security_monitor.log"
+  max_size_mb: 100
+  backup_count: 5
+
+# WiFi Security Policy
+wifi_security:
+  scan_interval_minutes: 30
+  monitor_wps: true
+  min_signal_threshold: -70  # dBm
+
+  # Known networks to monitor
+  monitored_networks:
+    - ssid: "Vodafone37FBFB"
+      expected_security: "WPA2/WPA3"
+      require_wps_disabled: true
+
+    - ssid: "Guest37FBFB"
+      expected_security: "WPA2/WPA3"
+      require_wps_disabled: true
+
+  # Reminders for user
+  reminders:
+    - "Disable WPS on all networks (especially Vodafone37FBFB)"
+    - "Use strong passphrases (12+ characters)"
+    - "Update router firmware regularly"
+    - "Verify no open networks are present"

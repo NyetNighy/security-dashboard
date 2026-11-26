@@ -1,0 +1,140 @@
+{
+  "generated_at": "2026-11-26T09:44:13.852903Z",
+  "dashboard_version": "1.0.0",
+  "networks": [
+    {
+      "id": 1,
+      "ssid": "Vodafone37FBFB",
+      "bssid": "62:D8:A4:37:FB:FB",
+      "band": "5 GHz",
+      "channel": 36,
+      "frequency": 5180,
+      "signal_level": -52,
+      "signal_quality": "excellent",
+      "security": "WPA2/WPA3",
+      "encryption": "CCMP",
+      "key_mgmt": "SAE",
+      "wps_enabled": true,
+      "wps_state": "configured",
+      "wps_device_name": "PowerHub1_0",
+      "risk_level": "high",
+      "risk_score": 85,
+      "issues": [
+        "WPS Enabled - Vulnerable to brute-force attacks",
+        "WPS Device: PowerHub1_0 (TP-Link)"
+      ],
+      "last_scanned": "2026-11-26T09:44:13Z"
+    },
+    {
+      "id": 2,
+      "ssid": "Guest37FBFB",
+      "bssid": "7A:D8:A4:37:FB:04",
+      "band": "5 GHz",
+      "channel": 36,
+      "frequency": 5180,
+      "signal_level": -51,
+      "signal_quality": "excellent",
+      "security": "WPA2/WPA3",
+      "encryption": "CCMP",
+      "key_mgmt": "SAE",
+      "wps_enabled": false,
+      "wps_state": "unused",
+      "wps_device_name": null,
+      "risk_level": "low",
+      "risk_score": 20,
+      "issues": [],
+      "last_scanned": "2026-11-26T09:44:13Z"
+    },
+    {
+      "id": 3,
+      "ssid": "EE-76WNGH",
+      "bssid": "A0:2D:DB:F6:0B:E2",
+      "band": "2.4 GHz",
+      "channel": 11,
+      "frequency": 2462,
+      "signal_level": -64,
+      "signal_quality": "good",
+      "security": "WPA2",
+      "encryption": "CCMP",
+      "key_mgmt": "PSK",
+      "wps_enabled": true,
+      "wps_state": "configured",
+      "wps_device_name": "USB3.0",
+      "risk_level": "medium",
+      "risk_score": 55,
+      "issues": [
+        "WPS Enabled - Vulnerable to brute-force attacks"
+      ],
+      "last_scanned": "2026-11-26T09:44:13Z"
+    },
+    {
+      "id": 4,
+      "ssid": "EE WiFi",
+      "bssid": "8A:2D:DB:F6:0B:E3",
+      "band": "2.4 GHz",
+      "channel": 11,
+      "frequency": 2437,
+      "signal_level": -63,
+      "signal_quality": "good",
+      "security": "Open",
+      "encryption": "None",
+      "key_mgmt": "None",
+      "wps_enabled": false,
+      "wps_state": "disabled",
+      "risk_level": "medium",
+      "risk_score": 50,
+      "issues": [
+        "Open Network - No encryption"
+      ],
+      "last_scanned": "2026-11-26T09:44:13Z"
+    }
+  ],
+  "system_resources": {
+    "cpu": {
+      "usage": "2.3% user, 3.5% system, 86.0% idle",
+      "timestamp": "2026-11-26T09:44:13Z"
+    },
+    "memory": {
+      "total": "11 GiB",
+      "used": "4.3 GiB",
+      "free": "3.4 GiB",
+      "available": "7.2 GiB",
+      "buffers_cache": "4.3 GiB"
+    },
+    "disk": {
+      "filesystem": "/dev/mapper/kali--vg-root",
+      "used": "156 GB",
+      "total": "242 GB",
+      "free": "73 GB",
+      "percent_used": 69
+    }
+  },
+  "alerts": [
+    {
+      "id": 1,
+      "severity": "high",
+      "timestamp": "2026-11-26T09:44:13Z",
+      "message": "WPS Enabled on Vodafone37FBFB - Vulnerable to brute-force attacks",
+      "affected_networks": ["Vodafone37FBFB"]
+    }
+  ],
+  "security_checks": [
+    {
+      "name": "Encryption Check",
+      "status": "pass",
+      "details": "WPA2/WPA3 (SAE) encryption confirmed"
+    },
+    {
+      "name": "WPS Check",
+      "status": "fail",
+      "details": "WPS enabled on Vodafone37FBFB (1 network)",
+      "recommendation": "Disable WPS on all networks"
+    },
+    {
+      "name": "Open Network Check",
+      "status": "fail",
+      "details": "2 open networks detected (EE WiFi, EE-76WNGH)",
+      "recommendation": "Secure all networks with encryption"
+    }
+  ]
+}
