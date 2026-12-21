@@ -4,8 +4,8 @@
   "networks": [
     {
       "id": 1,
-      "ssid": "Vodafone37FBFB",
-      "bssid": "62:D8:A4:37:FB:FB",
+      "ssid": "SampleNet-5G",
+      "bssid": "02:00:00:00:00:01",
       "band": "5 GHz",
       "channel": 36,
       "frequency": 5180,
@@ -16,19 +16,19 @@
       "key_mgmt": "SAE",
       "wps_enabled": true,
       "wps_state": "configured",
-      "wps_device_name": "PowerHub1_0",
+      "wps_device_name": "SampleHub",
       "risk_level": "high",
       "risk_score": 85,
       "issues": [
         "WPS Enabled - Vulnerable to brute-force attacks",
-        "WPS Device: PowerHub1_0 (TP-Link)"
+        "WPS Device: SampleHub"
       ],
       "last_scanned": "2026-11-26T09:44:13Z"
     },
     {
       "id": 2,
-      "ssid": "Guest37FBFB",
-      "bssid": "7A:D8:A4:37:FB:04",
+      "ssid": "LabWiFi",
+      "bssid": "02:00:00:00:00:02",
       "band": "5 GHz",
       "channel": 36,
       "frequency": 5180,
@@ -47,8 +47,8 @@
     },
     {
       "id": 3,
-      "ssid": "EE-76WNGH",
-      "bssid": "A0:2D:DB:F6:0B:E2",
+      "ssid": "SampleNet-2G",
+      "bssid": "02:00:00:00:00:03",
       "band": "2.4 GHz",
       "channel": 11,
       "frequency": 2462,
@@ -59,7 +59,7 @@
       "key_mgmt": "PSK",
       "wps_enabled": true,
       "wps_state": "configured",
-      "wps_device_name": "USB3.0",
+      "wps_device_name": "SampleUSB",
       "risk_level": "medium",
       "risk_score": 55,
       "issues": [
@@ -69,8 +69,8 @@
     },
     {
       "id": 4,
-      "ssid": "EE WiFi",
-      "bssid": "8A:2D:DB:F6:0B:E3",
+      "ssid": "OpenLabWiFi",
+      "bssid": "02:00:00:00:00:04",
       "band": "2.4 GHz",
       "channel": 11,
       "frequency": 2437,
@@ -114,8 +114,8 @@
       "id": 1,
       "severity": "high",
       "timestamp": "2026-11-26T09:44:13Z",
-      "message": "WPS Enabled on Vodafone37FBFB - Vulnerable to brute-force attacks",
-      "affected_networks": ["Vodafone37FBFB"]
+      "message": "WPS Enabled on SampleNet-5G - Vulnerable to brute-force attacks",
+      "affected_networks": ["SampleNet-5G"]
     }
   ],
   "security_checks": [
@@ -127,13 +127,13 @@
     {
       "name": "WPS Check",
       "status": "fail",
-      "details": "WPS enabled on Vodafone37FBFB (1 network)",
+      "details": "WPS enabled on SampleNet-5G (1 network)",
       "recommendation": "Disable WPS on all networks"
     },
     {
       "name": "Open Network Check",
       "status": "fail",
-      "details": "2 open networks detected (EE WiFi, EE-76WNGH)",
+      "details": "2 open networks detected (OpenLabWiFi, SampleNet-2G)",
       "recommendation": "Secure all networks with encryption"
     }
   ]
