@@ -364,19 +364,19 @@
         <aside class="sidebar">
             <h3>📊 Network Status</h3>
             <div class="network-card">
-                <div class="ssid">Vodafone37FBFB</div>
-                <div class="bssid">62:D8:A4:37:FB:FB</div>
+                <div class="ssid">SampleNet-5G</div>
+                <div class="bssid">02:00:00:00:00:01</div>
                 <div class="status-badge high">High Risk</div>
             </div>
             <div class="network-card">
-                <div class="ssid">Guest37FBFB</div>
-                <div class="bssid">7A:D8:A4:37:FB:04</div>
+                <div class="ssid">LabWiFi</div>
+                <div class="bssid">02:00:00:00:00:02</div>
                 <div class="status-badge low">Low Risk</div>
             </div>
 
             <h3>🔔 Recent Alerts</h3>
             <ul class="alerts-list" id="alerts-list">
-                <li><span class="alert-badge">VULNERABLE</span> WPS Enabled on Vodafone37FBFB</li>
+                <li><span class="alert-badge">VULNERABLE</span> WPS Enabled on SampleNet-5G</li>
             </ul>
         </aside>
 
@@ -419,7 +419,7 @@
                     </thead>
                     <tbody id="network-table">
                         <tr>
-                            <td class="column-ssid">Vodafone37FBFB</td>
+                            <td class="column-ssid">SampleNet-5G</td>
                             <td class="column-band">5 GHz</td>
                             <td>36</td>
                             <td>-52 dBm</td>
@@ -428,7 +428,7 @@
                             <td><span class="status-badge high">High</span></td>
                         </tr>
                         <tr>
-                            <td class="column-ssid">Guest37FBFB</td>
+                            <td class="column-ssid">LabWiFi</td>
                             <td class="column-band">5 GHz</td>
                             <td>36</td>
                             <td>-51 dBm</td>
@@ -454,7 +454,7 @@
         document.getElementById('last-updated').textContent = new Date().toLocaleString();
 
         // Load alerts from JSON
-        fetch('/home/bctec/security-monitoring/alerts/latest.json', {
+        fetch('/home/user/security-monitoring/alerts/latest.json', {
             method: 'GET'
         })
         .then(response => response.json())
