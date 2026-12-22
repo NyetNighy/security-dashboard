@@ -24,14 +24,14 @@ dashboard:
 # Monitoring Configuration
 monitoring:
   enabled: true
-  script: "/home/bctec/security-monitoring/scripts/security_monitor.py"
+  script: "/home/user/security-monitoring/scripts/security_monitor.py"
   interval_seconds: 1800  # 30 minutes
 
   # Directories to monitor
   directories:
-    logs: "/home/bctec/security-monitoring/logs"
-    alerts: "/home/bctec/security-monitoring/alerts"
-    reports: "/home/bctec/security-monitoring/reports"
+    logs: "/home/user/security-monitoring/logs"
+    alerts: "/home/user/security-monitoring/alerts"
+    reports: "/home/user/security-monitoring/reports"
 
 # Security Policies
 security:
@@ -161,7 +161,7 @@ reporting:
   output_format: "json"
   email_notifications: false
   dashboard_enabled: true
-  dashboard_path: "/home/bctec/security-dashboard"
+  dashboard_path: "/opt/security-dashboard"
 
   # Report retention
   retention_days: 30
@@ -169,7 +169,7 @@ reporting:
 # Logging Configuration
 logging:
   level: "INFO"
-  file: "/home/bctec/security-monitoring/logs/security_monitor.log"
+  file: "/home/user/security-monitoring/logs/security_monitor.log"
   max_size_mb: 100
   backup_count: 5
 
@@ -181,17 +181,17 @@ wifi_security:
 
   # Known networks to monitor
   monitored_networks:
-    - ssid: "Vodafone37FBFB"
+    - ssid: "SampleNet-5G"
       expected_security: "WPA2/WPA3"
       require_wps_disabled: true
 
-    - ssid: "Guest37FBFB"
+    - ssid: "LabWiFi"
       expected_security: "WPA2/WPA3"
       require_wps_disabled: true
 
   # Reminders for user
   reminders:
-    - "Disable WPS on all networks (especially Vodafone37FBFB)"
+    - "Disable WPS on all networks (especially SampleNet-5G)"
     - "Use strong passphrases (12+ characters)"
     - "Update router firmware regularly"
     - "Verify no open networks are present"

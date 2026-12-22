@@ -4,7 +4,7 @@ A consolidated security monitoring dashboard for tracking WiFi networks, vulnera
 
 ## Features
 
-- **Network Monitoring**: Track WiFi networks (Vodafone37FBFB, Guest37FBFB, etc.)
+- **Network Monitoring**: Track WiFi networks (SampleNet-5G, LabWiFi, etc.)
 - **WPS Vulnerability Detection**: Automatically detect WPS-enabled networks
 - **Security Risk Assessment**: Real-time risk scoring for all monitored networks
 - **Alert Management**: Automated alerts for security findings
@@ -37,7 +37,7 @@ security-dashboard/
 
 3. Run the monitoring script:
    ```bash
-   python3 /home/bctec/security-monitoring/scripts/security_monitor.py
+   python3 /home/user/security-monitoring/scripts/security_monitor.py
    ```
 
 ## Repository Tracking
